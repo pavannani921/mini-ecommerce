@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A thoughtfully curated shop for everyday objects and little upgrades."
+    />
+    <title>MIGHTOFF — everyday, made better</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="MIGHTOFF home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MIGHTOFF</span>
+      </a>
+      <div class="search-wrap">
+        <label class="header-search" for="product-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search products</span>
+          <input id="product-search" type="search" placeholder="Search for products, brands and more" autocomplete="off" aria-controls="search-suggestions" aria-expanded="false" />
+        </label>
+        <div class="search-suggestions" id="search-suggestions" role="listbox" hidden></div>
+      </div>
+      <nav class="header-actions" aria-label="Account and cart">
+        <button class="header-account" id="account-link" type="button"><span aria-hidden="true">◎</span> <span id="account-label">Account</span></button>
+        <a class="header-cart" href="#your-cart" aria-label="View shopping cart">
+          <span class="cart-icon" aria-hidden="true">▱</span>
+          <span>Cart</span>
+          <span class="header-count" id="header-count">0</span>
+        </a>
+      </nav>
+      <button class="header-list-link" id="orders-link" type="button">Orders</button>
+      <button class="header-list-link wishlist-link" id="wishlist-link" type="button">Wishlist <span id="wishlist-count">0</span></button>
+    </header>
+
+    <nav class="category-rail" id="category-rail" aria-label="Product categories"></nav>
+
+    <main>
+      <section class="shop-section" id="shop">
+        <div class="shop-heading">
+          <div>
+            <p class="eyebrow" id="result-eyebrow">Top deals</p>
+            <h2 id="collection-title">Recommended for you</h2>
+          </div>
+          <label class="sort-control">
+            <span>Sort by</span>
+            <select id="sort-products">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="shop-layout">
+          <div class="catalog">
+            <div class="catalog-toolbar">
+              <div class="category-list" id="category-list" aria-label="Filter products by category"></div>
+              <p class="product-count" id="product-count" aria-live="polite"></p>
+            </div>
+            <div class="catalog-results" id="catalog-results">
+              <div class="product-grid" id="product-grid" aria-live="polite"></div>
+              <div class="search-loading" id="search-loading" role="status" aria-live="polite" hidden>
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <span>Finding products...</span>
+              </div>
+            </div>
+            <button class="load-more-button" id="load-more-button" type="button" hidden>
+              Load more <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+
+          <aside class="cart-panel" id="your-cart" aria-labelledby="cart-title">
+            <div class="cart-heading">
+              <div>
+                <p class="eyebrow">Your picks</p>
+                <h2 id="cart-title">Your bag <span id="cart-title-count">(0)</span></h2>
+              </div>
+              <span class="cart-bag-mark" aria-hidden="true">✳</span>
+            </div>
+            <div class="cart-items" id="cart-items" aria-live="polite"></div>
+            <div class="cart-empty" id="cart-empty">
+              <span class="empty-bag" aria-hidden="true">⌑</span>
+              <p>Your bag is empty.</p>
+              <span>Add a product to get started.</span>
+            </div>
+            <div class="cart-footer" id="cart-footer" hidden>
+              <div class="shipping-note" id="shipping-note"></div>
+              <div class="subtotal-row"><span>Subtotal</span><strong id="cart-total">$0.00</strong></div>
+              <p class="tax-note">Shipping and taxes calculated at checkout.</p>
+              <button class="checkout-button" id="checkout-button" type="button">
+                Continue to checkout <span aria-hidden="true">↗</span>
+              </button>
+              <p class="secure-note">Demo storefront · checkout preview only</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="product-detail-page" id="product-detail-page" aria-live="polite" hidden>
+        <button class="detail-back-button" id="detail-back-button" type="button">← Back to results</button>
+        <div class="detail-loading" id="detail-loading" role="status">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span>Loading product details...</span>
+        </div>
+        <article class="detail-content" id="detail-content" hidden>
+          <div class="detail-main">
+            <div class="detail-image-wrap">
+              <img class="detail-image" id="detail-image" alt="" />
+              <span class="detail-image-fallback" id="detail-image-fallback" hidden></span>
+            </div>
+            <div class="detail-summary">
+              <p class="eyebrow" id="detail-category"></p>
+              <h1 id="detail-name"></h1>
+              <div class="detail-rating" id="detail-rating"></div>
+              <p class="detail-price" id="detail-price"></p>
+              <p class="detail-description" id="detail-description"></p>
+              <p class="detail-tag" id="detail-tag"></p>
+              <div class="detail-actions">
+                <button class="detail-add-button" id="detail-add-button" type="button">Add to cart</button>
+                <button class="detail-wishlist-button" id="detail-wishlist-button" type="button">♡ Save to wishlist</button>
+              </div>
+              <div class="detail-delivery">
+                <strong>Delivery & returns</strong>
+                <p>Free shipping on orders over ₹6,225. This demo store does not process or ship real orders.</p>
+              </div>
+            </div>
+          </div>
+          <section class="detail-information">
+            <h2>Product information</h2>
+            <p id="detail-full-description"></p>
+            <dl>
+              <div><dt>Category</dt><dd id="detail-category-value"></dd></div>
+              <div><dt>Product code</dt><dd id="detail-product-code"></dd></div>
+              <div><dt>Collection</dt><dd>MIGHTOFF everyday edit</dd></div>
+            </dl>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark">M</span><span>MIGHTOFF</span></a>
+      <p>Everyday essentials, thoughtfully selected.</p>
+      <span>© 2026 MIGHTOFF</span>
+    </footer>
+
+    <div class="modal-backdrop" id="checkout-modal" hidden>
+      <section
+        class="checkout-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="checkout-title"
+        aria-describedby="checkout-description"
+      >
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close checkout preview">×</button>
+        <div class="modal-symbol" aria-hidden="true">✳</div>
+        <p class="eyebrow">Almost there</p>
+        <h2 id="checkout-title">Review your order.</h2>
+        <p id="checkout-description" class="modal-description">
+          Here’s a preview of what’s in your bag. No payment needed for this demo.
+        </p>
+        <div class="checkout-items" id="checkout-items"></div>
+        <div class="checkout-totals">
+          <div><span>Subtotal</span><strong id="checkout-subtotal">$0.00</strong></div>
+          <div><span>Shipping</span><strong id="checkout-shipping">Calculated at checkout</strong></div>
+          <div><span>Estimated tax</span><strong id="checkout-tax">$0.00</strong></div>
+          <div class="checkout-grand-total"><span>Estimated total</span><strong id="checkout-total">$0.00</strong></div>
+        </div>
+        <form class="checkout-form" id="checkout-form">
+          <div class="checkout-fields">
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              <span>Full name</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Alex Morgan" required />
+            </label>
+            <label class="checkout-field-wide">
+              <span>Shipping address</span>
+              <input type="text" name="address" autocomplete="street-address" placeholder="123 Everyday Street" required />
+            </label>
+          </div>
+          <button class="checkout-done" id="checkout-done" type="submit">Place demo order <span aria-hidden="true">✓</span></button>
+        </form>
+        <p class="demo-note">This is a portfolio demo — no payment is collected.</p>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="lists-modal" hidden>
+      <section class="checkout-modal lists-modal" role="dialog" aria-modal="true" aria-labelledby="lists-title">
+        <button class="modal-close" id="lists-close" type="button" aria-label="Close list">×</button>
+        <p class="eyebrow" id="lists-eyebrow">Your account</p>
+        <h2 id="lists-title">Your wishlist</h2>
+        <div class="saved-list" id="saved-list"></div>
+      </section>
+    </div>
+    <div class="modal-backdrop account-backdrop" id="account-modal" hidden>
+      <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title">
+        <button class="modal-close account-close" id="account-close" type="button" aria-label="Close account">×</button>
+        <div class="account-stars" aria-hidden="true"></div>
+        <div class="account-content">
+          <a class="brand account-brand" href="#" aria-label="MIGHTOFF home">
+            <span class="brand-mark">M</span><span>MIGHTOFF</span>
+          </a>
+          <div id="account-auth">
+            <p class="eyebrow">Welcome to MIGHTOFF</p>
+            <h2 id="account-title">Your everyday, in one place.</h2>
+            <p class="account-intro">Sign in or create an account to keep your details and shopping experience together.</p>
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+              <button type="button" class="auth-tab active" id="login-tab" role="tab" aria-selected="true">Sign in</button>
+              <button type="button" class="auth-tab" id="register-tab" role="tab" aria-selected="false">Create account</button>
+            </div>
+            <form id="account-form" novalidate>
+              <label class="auth-field" id="auth-name-field" hidden>
+                <span>Full name</span>
+                <input type="text" name="name" autocomplete="name" placeholder="Enter your full name" />
+              </label>
+              <label class="auth-field">
+                <span>Email address or mobile number</span>
+                <input type="text" name="contact" autocomplete="username" placeholder="you@example.com or mobile number" required />
+              </label>
+              <label class="auth-field">
+                <span>Password</span>
+                <input type="password" name="password" autocomplete="current-password" placeholder="At least 8 characters" required minlength="8" />
+              </label>
+              <label class="auth-field" id="auth-confirm-field" hidden>
+                <span>Confirm password</span>
+                <input type="password" name="confirmPassword" autocomplete="new-password" placeholder="Re-enter your password" />
+              </label>
+              <p class="auth-error" id="auth-error" role="alert" hidden></p>
+              <button class="auth-submit" id="auth-submit" type="submit">Sign in</button>
+            </form>
+            <p class="auth-demo-note">Demo account only. No passwords are saved, and no OTP or real authentication is provided.</p>
+          </div>
+          <div class="account-profile" id="account-profile" hidden>
+            <p class="eyebrow">Your account</p>
+            <h2 id="profile-name">Welcome back</h2>
+            <p class="account-intro">Your profile details and shopping activity.</p>
+            <dl class="profile-details">
+              <div><dt>Contact</dt><dd id="profile-contact"></dd></div>
+              <div><dt>Wishlist items</dt><dd id="profile-wishlist"></dd></div>
+              <div><dt>Demo orders</dt><dd id="profile-orders"></dd></div>
+            </dl>
+            <button class="auth-submit" id="signout-button" type="button">Sign out</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
